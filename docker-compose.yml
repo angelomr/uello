@@ -1,19 +1,16 @@
-# v2 syntax
-version: '2'
-
 # Named volumes
 volumes:
   # MySQL Data
-  uello-mysql-data:
+  uello-mysql9-data:
     driver: local
 
 services:
-  # MySQL (5.7)
+  # MySQL (9.7)
   mysql:
-    image: mysql:5.7
+    image: mysql:9.7
     container_name: uello-mysql
     volumes:
-      - uello-mysql-data:/var/lib/mysql
+      - uello-mysql9-data:/var/lib/mysql
     ports:
       - "4306:3306"
     environment:
@@ -22,13 +19,13 @@ services:
       - MYSQL_USER=uello
       - MYSQL_PASSWORD=uello@test
 
-  # PHP (with Caddy)
+  # PHP 8.4 (with Nginx)
   app:
-    image: ambientum/php:7.3-nginx
+    image: serversideup/php:8.4-fpm-nginx
     container_name: uello-app
     volumes:
-      - .:/var/www/app
+      - .:/var/www/html
     ports:
       - "4080:8080"
-    links:
+    depends_on:
       - mysql

@@ -15,8 +15,8 @@ class Customer extends Model
         'date_birth'
     ];
 
-    protected $dates = [
-        'date_birth'
+    protected $casts = [
+        'date_birth' => 'date',
     ];
 
     public function scopeFilters($query)

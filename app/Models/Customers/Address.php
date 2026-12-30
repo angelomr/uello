@@ -29,15 +29,15 @@ class Address extends Model
 
     public function Parse($data)
     {
-        $extract = explode(', ', $data);
-        $other = explode(' - ', $extract[1]);
+        $extract = explode(', ', (string) $data);
+        $other = explode(' - ', $extract[1] ?? '');
         $address = new \stdClass();
-        $address->address = $extract[0];
-        $number = trim($other[0]);
+        $address->address = $extract[0] ?? '';
+        $number = trim($other[0] ?? '');
         $address->number = substr($number, 0, strpos(' ', $number) > 0 ? strpos(' ', $number) : strlen($number));
         $address->complement = strpos(' ', $number) > 0 ? substr($number, -(strlen($number)-strpos(' ', $number))) : '';
-        $address->neighborhood = $other[1];
-        $address->city = $other[2];
+        $address->neighborhood = $other[1] ?? '';
+        $address->city = $other[2] ?? '';
         return $address;        
     }
 

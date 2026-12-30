@@ -57,6 +57,6 @@ class Google
 
         $data = json_decode($response->getBody());
 
-        return $data->routes[0]->legs;
+        return $data?->routes[0]?->legs ?? [];
     } 
 }

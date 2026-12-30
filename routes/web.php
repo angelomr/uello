@@ -1,25 +1,14 @@
 <?php
 
+use App\Http\Controllers\Customers\CustomerController;
 use Illuminate\Support\Facades\Route;
-
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
 
 Route::get('/', function () {
     return redirect('customers');
 });
 
-Route::group(['prefix' =>'customers'], function (){
-    Route::any('/', 'Customers\CustomerController@index');
-    Route::any('import', 'Customers\CustomerController@import');
-    Route::get('delete-all', 'Customers\CustomerController@deleteAll');
+Route::prefix('customers')->group(function () {
+    Route::any('/', [CustomerController::class, 'index']);
+    Route::any('import', [CustomerController::class, 'import']);
+    Route::get('delete-all', [CustomerController::class, 'deleteAll']);
 });
-

@@ -1,59 +1,58 @@
-<p align="center"><img src="https://www.uello.com.br/images/favicon.png" width="150"></p>
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-## Teste de Desenvolvimento da Uello
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
+## About Laravel
 
-### Criação de Clientes
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-> Disponibilizar projeto junto com dump SQL no github em modo público;
-> Enviar link do repositório para fernando.sartori@uello.com.br;thiago@uello.com.br;marcelo.cerqueira@uello.com.br
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-**Requisitos negócio:**
-- Criar estrutura banco de dados:    
-- Importar um arquivo CSV de cliente(s);
-- Parsear endereço (logradouro, número, complemento, bairro, cep, cidade);
-- Buscar GeoLocalização (GeoCoding) utilizando API do Google;
-- Salvar em Banco de dados;
-- Exibir em um grid os dados importados no BD;
-- Exportar dados do Grid em csv;
-- Gerar uma sequência lógica de entregas entre os endereços importados do csv:
-    - Utilizar o endereço Avenida Dr. Gastão Vidigal, 1132 - Vila Leopoldina - 05314-010 como ponto inicial;
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## Learning Laravel
 
-**Requisitos Técnicos:**
-- controle de versionamento (GIT)
-- PHP 7;
-- Utilizar Composer para libs externas;
-- Framework;
-- Mysql;
-- Front Bootstrap;
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
 
-**O que se espera:** 
-- Utilização de Design Patterns (https://www.php-fig.org/psr/)
-- Desenvolvimento da Lógica para leitura do CSV;
-- Validação e cleanup dos dados(Parse endereço);
-- Buscar geocoding;
-- Estruturação da tabela;
-- Salvar dados BD;
+In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-**Diferenciais:**
-- Docker;
-- Testes Unitários;
+You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
 
-**Dados do arquivo:**
-> nome;email;datanasc;cpf;endereco;cep
-> thiago;thiago@uello.com.br;11/11/1911;123.456.789-01;R Almirante Brasil, 685 - Mooca - São Paulo;03162-010
-> Marcelo Cerqueira;marcelo.cerqueira@uello.com.br;11/07/1952;987.654.321-09;Rua Itajaí, 125 Ap 1234 - Mooca - São Paulo;03162-060
-> André;andre@uello.com.br;11/05/1988;987.654.321-09;Rua José Monteiro, 303 - Brás - São Paulo;03052-010
-> Fernando Sartori;fernando.sartori@uello.com.br;11/03/1975;987.654.321-09;Rua Ipanema, 686 Conj 1 - Brás - São Paulo;03164-200
+## Agentic Development
 
-**Dados para Instalação:**
-- Requisitos: Docker (https://docs.docker.com) e Docker Compose (https://docs.docker.com/compose/)
-- git clone https://github.com/angelomr/uello.git
-- cd uello
-- sudo ./run.sh
-- Acessar o navegador no endereço: http://localhost:4080
+Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
 
-**Outras informações**
-- Pasta docs contem o arquivo csv para teste e o dump do banco de dados para análise da estrutura.
-- Projeto criado com PHP 7.3, Framework Laravel 7 e MySQL 5.7 
+```bash
+composer require laravel/boost --dev
+
+php artisan boost:install
+```
+
+Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+
+## Contributing
+
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+
+## Code of Conduct
+
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+
+## Security Vulnerabilities
+
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+
+## License
+
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

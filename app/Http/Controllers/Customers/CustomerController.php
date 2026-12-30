@@ -54,7 +54,7 @@ class CustomerController extends Controller
             $qtt = 0;
             $sucess = 0;
             while (($row = fgetcsv($file, 10000, ";")) !== FALSE) {
-                if ($qtt > 0 && trim($row[0]) != "") {
+                if ($qtt > 0 && count($row) >= 6 && trim((string) ($row[0] ?? '')) !== "") {
                     $customer = $this->save($row);
                     $this->saveAddress($customer->id, $row);
                     $sucess++;
@@ -85,7 +85,8 @@ class CustomerController extends Controller
         $customer = $this->checkExists($data[3]);
         $customer->name = $data[0];
         $customer->email = $data[1];
-        $customer->date_birth = Carbon::createFromFormat('d/m/Y', $data[2]);
+        $dateBirth = trim((string) ($data[2] ?? ''));
+        $customer->date_birth = $dateBirth !== '' ? Carbon::createFromFormat('d/m/Y', $dateBirth) : null;
         $customer->save();
         return $customer;
     }
@@ -111,7 +112,7 @@ class CustomerController extends Controller
         }
         $distance = Google::getDistance($data[4]);
         // dd($distance);
-        $address->distance = $distance->rows[0]->elements[0]->distance->value ?: 0;
+        $address->distance = $distance?->rows[0]?->elements[0]?->distance?->value ?? 0;
         $address->save();
     }
 

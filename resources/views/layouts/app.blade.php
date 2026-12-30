@@ -8,7 +8,7 @@
     <title>{{ config('app.title', 'Criação de Rotas') }}</title>
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
-    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+    @vite(['resources/sass/app.scss', 'resources/js/app.js'])
     <link rel="shortcut icon" href="{{ asset('images/favicon.png') }}" type="image/x-icon">
 </head>
 
@@ -23,7 +23,7 @@
             </div>
         </main>
         
-        <script src="{{ asset('js/app.js') }}" defer></script>
+
 
         @yield('scripts')
 
